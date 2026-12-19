@@ -14,13 +14,11 @@ jobs:
           gradle-version: 8.7
       - name: Build
         run: |
-          for z in *.zip; do [ -f "$z" ] && unzip -q "$z"; done
-          F=$(find . -name settings.gradle.kts | head -n 1)
-          if [ -z "$F" ]; then echo "settings.gradle.kts not found"; ls -R | head -50; exit 1; fi
-          cd "$(dirname "$F")"
+          unzip -oq AiPhoneGemini.zip
+          cd AiPhoneGemini
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: "**/build/outputs/apk/debug/app-debug.apk"
+          path: AiPhoneGemini/app/build/outputs/apk/debug/app-debug.apk
